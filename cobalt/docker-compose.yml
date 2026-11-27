@@ -1,0 +1,36 @@
+services:
+  cobalt:
+    image: ghcr.io/imputnet/cobalt:11
+    container_name: cobalt
+    restart: unless-stopped
+    init: true
+    read_only: true
+    ports:
+      # 只綁本機；對外請用反向代理（Caddy/Nginx）加 HTTPS
+      - "127.0.0.1:9000:9000"
+    environment:
+      # 改成你對外的 HTTPS 網址（結尾要有 /）
+      API_URL: "https://cobalt.example.com/"
+      API_PORT: "9000"
+      # 啟用 API 金鑰驗證，避免被陌生人濫用
+      API_AUTH_REQUIRED: "1"
+      API_KEY_URL: "file:///keys.json"
+      # 在反向代理後面時，信任 X-Forwarded-For 的層數
+      API_EXTERNAL_PROXY: "false"
+      # 需要登入才能看的內容可提供 cookies（可選）
+      # COOKIE_PATH: "/cookies.json"
+    volumes:
+      - ./keys.json:/keys.json:ro
+      # - ./cookies.json:/cookies.json:ro
+    labels:
+      - com.centurylinklabs.watchtower.scope=cobalt
+
+  # 自動更新 cobalt（平台常改版，保持最新比較不會壞）
+  watchtower:
+    image: ghcr.io/containrrr/watchtower
+    restart: unless-stopped
+    command: --cleanup --scope cobalt --interval 3600 --include-restarting
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    labels:
+      - com.centurylinklabs.watchtower.scope=cobalt
