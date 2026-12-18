@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "today's reading subject (algorithms, programming languages, networking and communications, rotating daily), a done tick for today, tomorrow's subject, this week's done days",
+  "asked": "",
+  "theme": false,
+  "build": "pushups",
+  "things": ["book spine", "bookmark ribbon", "reading lamp", "library call tag", "page corner", "stack of books"],
+  "ideas": [
+    {"name": "Bookmark ribbon", "body": "a tall ribbon shape in deep blue hanging from the top edge, subject name inside in white", "holds": "ribbon holds today's subject, below it the done button", "detail": "no page texture, no shadow", "own": false, "ground": "#F6F4EE, #14161B, #1F3A8A, #8FA8FF", "type": "default", "rows": "tomorrow as one quiet line", "fit": 4, "calm": false},
+    {"name": "Spine row", "body": "three flat book spines side by side, today's is full height in accent, the other two shorter and gray", "holds": "spine height says which subject is today, label on each spine", "detail": "no gloss or title text beyond the subject", "own": false, "ground": "#FFFFFF, #101215, #0F766E, #5EEAD4", "type": "rounded", "rows": "week dots under the spines", "fit": 5, "calm": false},
+    {"name": "Call tag", "body": "a library call-number tag: small rounded rectangle with a number 1 to 3 and the subject beside it, in orange ink on cream", "holds": "number is today's slot, subject is the hero", "detail": "no barcode", "own": false, "ground": "#FBF3E4, #1A1612, #B45309, #FDBA74", "type": "default", "rows": "next two subjects as tags", "fit": 4, "calm": false},
+    {"name": "Plain card", "body": "white card, subject large in ink, gray caption, one accent check button", "holds": "text carries the hero, a ring shows done or not", "detail": "no decoration", "own": false, "ground": "#FFFFFF, #121419, #2563EB, #93C5FD", "type": "default", "rows": "tomorrow line", "fit": 4, "calm": true}
+  ]
+}
